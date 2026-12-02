@@ -1,0 +1,54 @@
+{
+ "fecha": "2026-12-02",
+ "estimador_caso": {
+  "pedido": "2 cuentas, 2 regiones, 18 controles fallando, con IaC, Type II 6 meses, US$38/h",
+  "pagina": {
+   "total": "74 h",
+   "costo": "US$2,812",
+   "tarifa": "US$38/h",
+   "semanas": "4 weeks of project + 6 months of observation",
+   "meses_deshabilitado": false
+  },
+  "python": {
+   "horas": {
+    "diagnostico": 9,
+    "remediacion": 36,
+    "evidencias": 5,
+    "politicas": 6,
+    "observacion": 18
+   },
+   "total_horas": 74,
+   "tarifa": 38,
+   "costo": 2812,
+   "semanas_proyecto": 4,
+   "meses_observacion": 6
+  }
+ },
+ "metricas_cabecera_p13": [
+  "25",
+  "18/18",
+  "4% → 96%",
+  "3 → 0"
+ ],
+ "axe_violaciones_total": 0,
+ "paginas_x_modos": 4,
+ "errores_js": 0,
+ "movil_sin_scroll_horizontal": true,
+ "pruebas": {
+  "ejecutadas": 10,
+  "ok": true,
+  "saltadas": 0
+ },
+ "criterios": {
+  "estimador_igual_que_python": true,
+  "estimador_inicial_igual_que_python": true,
+  "tarifa_minima_25_respetada": true,
+  "cabecera_con_cifras_reales_de_p13": true,
+  "enlace_al_caso_p13": true,
+  "documentos_servidos": true,
+  "axe_0": true,
+  "movil_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ }
+}

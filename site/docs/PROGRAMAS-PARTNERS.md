@@ -1,0 +1,14 @@
+# Programas de partners de Vanta, Drata y Secureframe (investigación 2026-12-02)
+
+> Búsqueda web del 2026-12-02. **Ninguno publica requisitos concretos** (volumen, certificaciones, seguros) para socios de servicios: hay que preguntarlos al rellenar el formulario. **No inscribirse sin la aprobación de Jeremy** (inscribirse = crear una cuenta y aceptar términos).
+
+| Plataforma | Qué publica | Qué no publica | Fuentes |
+|---|---|---|---|
+| Vanta | Programa de partners con formulario de solicitud; mientras revisan, añaden al solicitante a una comunidad de partners. Partner Academy con una acreditación de administrador (curso «Vanta Admin») (lo menciona la FAQ del programa MSP). Programa de integraciones gratuito (otro tipo de socio). | Requisitos mínimos de volumen, credenciales o seguro para socios de servicios. | [Partners](https://vanta.com/partners), [MSP FAQ](https://help.vanta.com/en/articles/11346128-msp-program-faqs), [Become a partner (docs)](https://developer.vanta.com/docs/guides/become-partner.md), [Nuevo programa de service partners](https://www.vanta.com/resources/vanta-accelerates-growth-with-new-service-partner-program) |
+| Drata | Programa «Launch» (Alliance Program) con socios de tecnología, de canal, alianzas de auditoría y programa para startups. El canal tiene niveles; directorio público de service partners con etiquetas como «Gold». Una vacante interna menciona métricas de calidad de entrega de los socios (CSAT de implementación, tiempo hasta la auditoría). | Criterios de cada nivel; condiciones económicas («contact us»). | [Channel partners](https://drata.com/partners/channel), [Anuncio del programa](https://drata.com/blog/announcing-partner-program), [Directorio](https://drata.com/partners/channel/directory) |
+| Secureframe | Trusted Partner Program con tipos: auditoría, proveedor de servicios, referidos, tecnología, reventa; Service Partner Program para proveedores de TI (junio de 2024). | Una vía específica de «implementación»; requisitos. | [Partners](https://www.secureframe.com/partners), [Service partner](https://secureframe.com/service-partner), [Anuncio del Service Partner Program](https://secureframe.com/newsroom/secureframe-service-partner-program) |
+
+## Lectura para N12
+- Estos programas están pensados para empresas (MSP, consultoras, firmas). Un contratista individual probablemente aporta más **a través de la firma** que ya es partner: por eso el canal principal sigue siendo subcontratación por firmas CPA pequeñas y consultoras vCISO.
+- Útil igualmente: la **Vanta Academy** / formación de Drata para poder decir que se conoce la plataforma. Coste y requisitos de la formación: sin verificar. [Pendiente de Jeremy]
+- Al hablar con una firma, preguntar qué plataforma usan sus clientes y si la firma es partner: eso decide si el CSV del recolector P13 se sube como evidencia manual o hace falta otra vía.

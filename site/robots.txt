@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://n12-soc2-subcontratista.vercel.app/sitemap.xml

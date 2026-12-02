@@ -1,0 +1,23 @@
+{
+ "fecha": "2026-12-02",
+ "simulacion": "moto 5.2.6 (servidor local, cuenta ficticia 123456789012)",
+ "controles_comprobados": 25,
+ "sembrados_total": 18,
+ "sembrados_detectados": 18,
+ "antes": {
+  "controles_ok": 1,
+  "controles_total": 25,
+  "pct_controles": 4,
+  "recursos_publicos_no_intencionados": 3
+ },
+ "despues": {
+  "controles_ok": 24,
+  "controles_total": 25,
+  "pct_controles": 96,
+  "recursos_publicos_no_intencionados": 0,
+  "fallan": [
+   "iam_root_mfa"
+  ]
+ },
+ "fuente": "https://github.com/lopezyjeremy321-gif/pp13-evidencias-soc2-aws/blob/main/verificacion/laboratorio.json"
+}

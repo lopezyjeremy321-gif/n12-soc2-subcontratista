@@ -1,0 +1,49 @@
+/* N12 · Preparación SOC 2 como subcontratista. Identidad «pacto de dos columnas»: berenjena, crema y albaricoque. Tokens en 3 capas. */
+@font-face{font-family:"Literata";font-weight:700;font-display:swap;src:url(/fonts/Literata-700.woff2) format("woff2")}
+@font-face{font-family:"Mulish";font-weight:400;font-display:swap;src:url(/fonts/Mulish-400.woff2) format("woff2")}
+@font-face{font-family:"Mulish";font-weight:700;font-display:swap;src:url(/fonts/Mulish-700.woff2) format("woff2")}
+@font-face{font-family:"Reddit Mono";font-weight:400;font-display:swap;src:url(/fonts/RedditMono-400.woff2) format("woff2")}
+/* Capa 1 · primitivos */
+:root{--cream-50:#fbf8f4;--cream-0:#ffffff;--cream-100:#f1eae2;--cream-300:#dccfc2;--ink-950:#1f1a1c;--ink-600:#5a5157;--plum-700:#7a2e52;--plum-300:#f0a8c8;
+--aub-950:#2b1d2f;--aub-900:#3a2840;--aub-700:#5b4463;--apricot-400:#f0a35e;--green-700:#1e6a45;--red-700:#a3261d;--green-300:#8be0b0;--red-300:#ff9e95;
+--night-950:#141014;--night-900:#1d181e;--night-800:#272029;--night-600:#43384a;
+/* Capa 2 · semántica */
+--bg:var(--cream-50);--surface:var(--cream-0);--surface-2:var(--cream-100);--line:var(--cream-300);--text:var(--ink-950);--muted:var(--ink-600);--link:var(--plum-700);
+--ok:var(--green-700);--danger:var(--red-700);--focus:var(--plum-700);--hero-bg:var(--aub-950);--hero-text:#f7efe6;--hero-muted:#d9c9cf;--hero-accent:var(--apricot-400);
+--col-bg:var(--aub-900);--col-line:var(--aub-700);
+/* Capa 3 · componentes */
+--radius:10px;--wrap:1120px;--btn-bg:var(--apricot-400);--btn-text:var(--aub-950);--mono:"Reddit Mono",ui-monospace,monospace;--serif:"Literata",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:var(--night-950);--surface:var(--night-900);--surface-2:var(--night-800);--line:var(--night-600);--text:#f2ecef;--muted:#cbbfc6;
+--link:var(--plum-300);--ok:var(--green-300);--danger:var(--red-300);--focus:var(--apricot-400);--hero-bg:#1c1220}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 "Mulish",system-ui,sans-serif}
+a{color:var(--link)}h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0 0 .5em}h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:16px;top:12px;z-index:9;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}section{padding:40px 0;border-top:1px solid var(--line)}.lead{max-width:70ch;color:var(--muted)}
+/* Hallmark: el pacto de dos columnas (la firma | Jeremy) cosido por una costura, y debajo las cifras reales de P13 */
+.hallmark{background:var(--hero-bg);color:var(--hero-text)}.hallmark a{color:var(--hero-text)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:var(--wrap);margin:0 auto;padding:20px 16px 0;font-family:var(--mono);font-size:.85rem}
+.hero{max-width:var(--wrap);margin:0 auto;padding:24px 16px 44px}.kick{font-family:var(--mono);color:var(--hero-accent);margin:0 0 10px;font-size:.9rem}
+.hero h1{font-size:clamp(2rem,4.4vw,3.2rem);max-width:22ch}.lead-h{color:var(--hero-muted);max-width:66ch}
+.pacto{display:grid;grid-template-columns:1fr 34px 1fr;margin:28px 0 10px}@media (max-width:760px){.pacto{grid-template-columns:1fr}.costura{height:28px}}
+.col{background:var(--col-bg);border:1px solid var(--col-line);border-radius:var(--radius);padding:18px 20px}.col h2{font-size:1.35rem;color:var(--hero-accent)}
+.col ul{margin:0;padding-left:20px}.col li{margin:6px 0;color:var(--hero-text)}
+.costura{background:repeating-linear-gradient(180deg,var(--hero-accent) 0 10px,transparent 10px 18px);width:3px;justify-self:center}
+@media (max-width:760px){.costura{width:60%;height:3px;background:repeating-linear-gradient(90deg,var(--hero-accent) 0 10px,transparent 10px 18px);align-self:center;margin:12px auto}}
+.prueba-h{font-family:var(--mono);color:var(--hero-muted);font-size:.85rem;margin:26px 0 6px}
+.metricas{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 18px;border-top:1px solid var(--col-line);border-bottom:1px solid var(--col-line)}@media (max-width:760px){.metricas{grid-template-columns:1fr 1fr}}
+.met{padding:12px 10px;display:flex;flex-direction:column-reverse;gap:2px}.met dd{margin:0;font:700 clamp(1.4rem,3vw,2rem)/1.1 var(--serif);color:var(--hero-accent)}.met dt{color:var(--hero-muted);font-size:.88rem}
+.cta{display:inline-block;background:var(--btn-bg);color:var(--btn-text);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
+.hallmark .cta{color:var(--btn-text)}.cta.sec{background:transparent;color:var(--text);border:1px solid currentColor}.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media (max-width:760px){.dos{grid-template-columns:1fr}}
+.si,.no{list-style:none;padding:0;margin:0}.si li,.no li{padding-left:28px;position:relative;margin:8px 0}
+.si li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}.no li::before{content:"✕";position:absolute;left:4px;color:var(--danger);font-weight:700}
+.fases{padding-left:22px}.fases li{margin-bottom:10px;max-width:80ch}
+.est{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}@media (max-width:860px){.est{grid-template-columns:1fr}}
+.form-est{display:grid;gap:6px}.form-est label{font-weight:700;margin-top:8px}.form-est .cta{justify-self:start;margin-top:14px}
+input,select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:9px 10px;width:100%}input:disabled{opacity:.55}
+.est-out{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--hero-accent);border-radius:var(--radius);padding:16px 18px}
+.est-out dl{margin:0;display:grid;gap:8px}.est-out dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.est-out dt{color:var(--muted)}.est-out dd{margin:0;font-weight:700;font-family:var(--mono)}
+.est-tot{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#e-costo{font:700 1.8rem var(--serif)}
+.note li{margin-bottom:6px;max-width:78ch}details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.cierre{border-top:6px solid var(--hero-accent)}footer{padding:28px 16px 40px;color:var(--muted);border-top:1px solid var(--line)}

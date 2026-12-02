@@ -1,0 +1,55 @@
+{
+ "axe": {
+  "/soc2-readiness/ light": [],
+  "/es/preparacion-soc2/ light": [],
+  "/soc2-readiness/ dark": [],
+  "/es/preparacion-soc2/ dark": []
+ },
+ "movil_sin_scroll_horizontal /soc2-readiness/": true,
+ "movil_sin_scroll_horizontal /es/preparacion-soc2/": true,
+ "estimador": {
+  "inicial": {
+   "total": "46 h",
+   "costo": "US$1,610",
+   "tarifa": "US$35/h",
+   "semanas": "4 weeks of project",
+   "meses_deshabilitado": true
+  },
+  "final": {
+   "total": "74 h",
+   "costo": "US$2,812",
+   "tarifa": "US$38/h",
+   "semanas": "4 weeks of project + 6 months of observation",
+   "meses_deshabilitado": false
+  },
+  "esperado": {
+   "horas": {
+    "diagnostico": 9,
+    "remediacion": 36,
+    "evidencias": 5,
+    "politicas": 6,
+    "observacion": 18
+   },
+   "total_horas": 74,
+   "tarifa": 38,
+   "costo": 2812,
+   "semanas_proyecto": 4,
+   "meses_observacion": 6
+  },
+  "tarifa_12_se_ajusta_a": "US$25/h"
+ },
+ "metricas_cabecera": [
+  "25",
+  "18/18",
+  "4% → 96%",
+  "3 → 0"
+ ],
+ "archivos": {
+  "/docs/ACUERDO-SUBCONTRATACION.md": true,
+  "/docs/DIAGNOSTICO-BRECHAS.md": true,
+  "/docs/PLAN-PROYECTO.md": true,
+  "/docs/PROGRAMAS-PARTNERS.md": true
+ },
+ "errores_js": [],
+ "axe_total": 0
+}
