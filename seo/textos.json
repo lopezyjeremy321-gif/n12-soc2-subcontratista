@@ -1,0 +1,18 @@
+{
+  "/soc2-readiness/": {
+    "title": "SOC 2 readiness on AWS, subcontracted for CPA firms",
+    "description": "For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 technical readiness under your brand. Hourly, within US$25–40/h."
+  },
+  "/es/preparacion-soc2/": {
+    "title": "Preparación SOC 2 en AWS, subcontratada para firmas CPA",
+    "description": "Para firmas CPA y consultoras vCISO: un ingeniero de AWS hace la preparación técnica SOC 2 de sus clientes con su marca. Por hora, dentro de US$25–40/h."
+  },
+  "/": {
+    "title": "SOC 2 readiness on AWS, subcontracted for CPA firms",
+    "description": "For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 technical readiness under your brand. Hourly, within US$25–40/h."
+  },
+  "/es/": {
+    "title": "Preparación SOC 2 en AWS, subcontratada para firmas CPA",
+    "description": "Para firmas CPA y consultoras vCISO: un ingeniero de AWS hace la preparación técnica SOC 2 de sus clientes con su marca. Por hora, dentro de US$25–40/h."
+  }
+}
