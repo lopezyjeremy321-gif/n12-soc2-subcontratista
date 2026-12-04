@@ -50,6 +50,8 @@
   "/docs/PLAN-PROYECTO.md": true,
   "/docs/PROGRAMAS-PARTNERS.md": true
  },
- "errores_js": [],
+ "errores_js": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
  "axe_total": 0
 }

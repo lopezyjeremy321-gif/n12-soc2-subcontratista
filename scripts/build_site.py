@@ -28,11 +28,11 @@ DOCS = [("ACUERDO-SUBCONTRATACION.md", "Subcontractor agreement (template, EN/ES
         ("PROGRAMAS-PARTNERS.md", "Notes on Vanta, Drata and Secureframe partner programs (Spanish)", "Notas sobre los programas de partners de Vanta, Drata y Secureframe")]
 
 T = {
-    "en": {"path": "/soc2-readiness/", "other": "/es/preparacion-soc2/", "ol": "Español", "title": "AWS subcontractor for SOC 2 readiness · for CPA firms and vCISO consultancies",
-           "desc": "For small CPA firms and vCISO consultancies: an AWS engineer who does your clients' SOC 2 technical readiness under your brand. Read-only access, hardening by reviewed pull request, weekly evidence. Hourly rate agreed with the firm.",
+    "en": {"path": "/soc2-readiness/", "other": "/es/preparacion-soc2/", "ol": "Español", "title": "SOC 2 readiness on AWS for CPA firms | Jeiperd",
+           "desc": "For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 readiness under your brand, billed by the hour. Book a 15-min call.",
            "skip": "Skip to content", "tag": "N12 · SOC 2 readiness, subcontracted", "kick": "For small CPA firms and vCISO consultancies",
-           "h1": "You run the SOC 2 engagement. I do the AWS work, under your brand.",
-           "hero": "A technical subcontractor for your clients on AWS: gap assessment, hardening as code, automated evidence and policy drafts. I never sell to your clients and I never issue reports.",
+           "h1": "SOC 2 readiness on AWS, subcontracted by CPA firms and vCISO consultancies",
+           "hero": "You run the SOC 2 engagement; I do the AWS work, under your brand. A technical subcontractor for your clients on AWS: gap assessment, hardening as code, automated evidence and policy drafts. I never sell to your clients and I never issue reports.",
            "col_f": "Your firm", "col_j": "Jeremy (subcontractor)",
            "f": ["Owns the client relationship and the contract", "Decides scope, independence and what evidence it accepts", "Performs the audit and issues the SOC 2 report", "Puts its brand on every deliverable"],
            "j": ["Works through a read-only role the client creates", "Changes AWS only by reviewed pull request, with written approval", "Delivers dated evidence folders with a SHA-256 manifest", "Bills your firm by the hour, at the rate you agreed"],
@@ -56,11 +56,11 @@ T = {
                    ("What hours do you work?", "Dominican Republic, UTC-4: the same as US Eastern daylight time, one hour ahead in winter.")],
            "cta_h": "Let's start small", "cta_p": "One read-only gap assessment for one of your clients, at the rate we agree.", "cta": "Book 15 minutes",
            "foot": "Jeremy López · Jeiperd Solutions · Dominican Republic (UTC-4) · Technical readiness only: does not issue SOC 2 reports"},
-    "es": {"path": "/es/preparacion-soc2/", "other": "/soc2-readiness/", "ol": "English", "title": "Subcontratista de AWS para la preparación SOC 2 · para firmas CPA y consultoras vCISO",
-           "desc": "Para firmas CPA pequeñas y consultoras vCISO: un ingeniero de AWS que hace la preparación técnica SOC 2 de sus clientes con la marca de su firma. Acceso de solo lectura, endurecimiento por pull request revisado, evidencias semanales. Tarifa por hora acordada con la firma.",
+    "es": {"path": "/es/preparacion-soc2/", "other": "/soc2-readiness/", "ol": "English", "title": "Preparación SOC 2 en AWS para firmas CPA | Jeiperd",
+           "desc": "Para firmas CPA y consultoras vCISO: un ingeniero de AWS hace la preparación técnica SOC 2 de sus clientes con su marca, por hora. Agende 15 minutos.",
            "skip": "Saltar al contenido", "tag": "N12 · Preparación SOC 2, subcontratada", "kick": "Para firmas CPA pequeñas y consultoras vCISO",
-           "h1": "Su firma lleva el encargo SOC 2. Yo hago el trabajo en AWS, con su marca.",
-           "hero": "Un subcontratista técnico para sus clientes en AWS: diagnóstico de brechas, endurecimiento como código, evidencias automáticas y borradores de políticas. Nunca le vendo a sus clientes y nunca emito informes.",
+           "h1": "Preparación SOC 2 en AWS, subcontratada por firmas CPA y consultoras vCISO",
+           "hero": "Su firma lleva el encargo SOC 2; yo hago el trabajo en AWS, con su marca. Un subcontratista técnico para sus clientes en AWS: diagnóstico de brechas, endurecimiento como código, evidencias automáticas y borradores de políticas. Nunca le vendo a sus clientes y nunca emito informes.",
            "col_f": "Su firma", "col_j": "Jeremy (subcontratista)",
            "f": ["Es dueña de la relación con el cliente y del contrato", "Decide el alcance, la independencia y qué evidencia acepta", "Realiza la auditoría y emite el informe SOC 2", "Pone su marca en cada entregable"],
            "j": ["Trabaja con un rol de solo lectura que crea el cliente", "Cambia AWS solo por pull request revisado y con aprobación escrita", "Entrega carpetas de evidencias fechadas con manifiesto SHA-256", "Factura a su firma por hora, a la tarifa acordada"],
@@ -121,21 +121,21 @@ def page(lang):
     return head(lang, t) + f"""<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
 <header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><p class="kick">{t["kick"]}</p><h1>{E(t["h1"])}</h1><p class="lead-h">{E(t["hero"])}</p>
+<div class="hero"><h1>{E(t["h1"])}</h1><p class="lead-h">{E(t["hero"])}</p>
 <div class="pacto"><div class="col firma"><h2>{t["col_f"]}</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in t["f"])}</ul></div>
 <div class="costura" aria-hidden="true"></div><div class="col jeremy"><h2>{t["col_j"]}</h2><ul>{"".join(f"<li>{E(x)}</li>" for x in t["j"])}</ul></div></div>
-<p class="prueba-h">{t["prueba"]}</p><dl class="metricas">{metricas}</dl><p><a class="cta" href="{case}">{t["case_l"]}</a></p></div></header>
+<p class="prueba-h">{t["prueba"]}</p><dl class="metricas">{metricas}</dl><p class="acciones"><a class="cta" href="{CAL}">{t["cta"]}</a> <a class="enlace-hero" href="{case}">{t["case_l"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-do"><h2 id="h-do">{t["do_h"]}</h2><div class="dos"><ul class="si">{"".join(f"<li>{E(x)}</li>" for x in t["do"])}</ul><ul class="no">{"".join(f"<li>{E(x)}</li>" for x in t["dont"])}</ul></div></section>
 <section aria-labelledby="h-fases"><h2 id="h-fases">{t["fases_h"]}</h2><ol class="fases">{fases}</ol></section>
 <section id="estimar" aria-labelledby="h-est"><h2 id="h-est">{t["est_h"]}</h2><p class="lead">{E(t["est_p"])}</p>
-<div class="est"><form id="estimador" class="form-est">{form}<button class="cta" type="submit">{t["est_btn"]}</button></form><div class="est-out" aria-live="polite">{salida}</div></div>
+<div class="est"><form id="estimador" class="form-est">{form}<button class="cta sec" type="submit">{t["est_btn"]}</button></form><div class="est-out" aria-live="polite">{salida}</div></div>
 <script type="application/json" id="datos-estimador">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script></section>
 <section aria-labelledby="h-tar"><h2 id="h-tar">{t["tarifa_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["tarifa"])}</ul></section>
 <section aria-labelledby="h-acc"><h2 id="h-acc">{t["acc_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["acc"])}</ul></section>
 <section aria-labelledby="h-docs"><h2 id="h-docs">{t["docs_h"]}</h2><ul>{docs}</ul></section>
 <section aria-labelledby="h-faq"><h2 id="h-faq">{t["faq_h"]}</h2>{faq}</section>
-<section id="contacto" aria-labelledby="h-c" class="cierre"><h2 id="h-c">{t["cta_h"]}</h2><p class="lead">{E(t["cta_p"])}</p><p class="acciones"><a class="cta" href="{CAL}">{t["cta"]}</a><a class="cta sec" href="mailto:{MAIL}">{MAIL}</a></p></section>
+<section id="contacto" aria-labelledby="h-c" class="cierre"><h2 id="h-c">{t["cta_h"]}</h2><p class="lead">{E(t["cta_p"])}</p><p><a href="{CAL}">{t["cta"]}</a> · <a href="mailto:{MAIL}">{MAIL}</a></p></section>
 </main><footer class="wrap"><p>{E(t["foot"])} · <a href="{REPO}">GitHub</a></p></footer><script src="/estimador.js"></script></body></html>"""
 
 

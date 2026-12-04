@@ -1,10 +1,10 @@
-# SOC 2 readiness on AWS, subcontracted for CPA firms
+# SOC 2 readiness on AWS for CPA firms
 
-> For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 technical readiness under your brand. Hourly, within US$25–40/h.
+> For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 readiness under your brand, billed by the hour. Book a 15-min call.
 
 ## Pages
-- [SOC 2 readiness on AWS, subcontracted for CPA firms](https://n12-soc2-subcontratista.vercel.app/soc2-readiness/): For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 technical readiness under your brand. Hourly, within US$25–40/h.
-- [Preparación SOC 2 en AWS, subcontratada para firmas CPA](https://n12-soc2-subcontratista.vercel.app/es/preparacion-soc2/): Para firmas CPA y consultoras vCISO: un ingeniero de AWS hace la preparación técnica SOC 2 de sus clientes con su marca. Por hora, dentro de US$25–40/h.
+- [SOC 2 readiness on AWS for CPA firms | Jeiperd](https://n12-soc2-subcontratista.vercel.app/soc2-readiness/): For small CPA firms and vCISO consultancies: an AWS engineer does your clients' SOC 2 readiness under your brand, billed by the hour. Book a 15-min call.
+- [Preparación SOC 2 en AWS para firmas CPA | Jeiperd](https://n12-soc2-subcontratista.vercel.app/es/preparacion-soc2/): Para firmas CPA y consultoras vCISO: un ingeniero de AWS hace la preparación técnica SOC 2 de sus clientes con su marca, por hora. Agende 15 minutos.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
