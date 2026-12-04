@@ -1,18 +1,406 @@
 {
   "/": [
-    {"q": "How much does it cost a small CPA firm to subcontract the AWS side of a SOC 2 readiness engagement?", "a": "It is billed hourly at a rate agreed with your firm per engagement, within US$25-40 an hour, with a not-to-exceed estimate per phase and a warning before passing 80% of it. It is invoiced to your firm, never to your client."},
-    {"q": "Can a white-label SOC 2 readiness subcontractor issue the SOC 2 report for my client?", "a": "No. Only a CPA firm performs the audit and issues the SOC 2 report or any opinion; this is technical readiness work only, with no legal advice or promises about the audit result."},
-    {"q": "What access does a SOC 2 subcontractor need to my client's AWS account?", "a": "A read-only role (AWS-managed SecurityAudit and ViewOnlyAccess) with ExternalId and MFA, created by the client. Changes happen only by reviewed pull request with written approval, never with root credentials or long-lived keys."},
-    {"q": "What does an AWS SOC 2 gap assessment deliver to the CPA firm?", "a": "A dated evidence folder with a SHA-256 manifest, a template per Trust Services Criterion (CC6, CC7, CC8, A1, C1) with status and effort, and a prioritized list."},
-    {"q": "Which AWS controls are hardened as code during SOC 2 remediation?", "a": "CloudTrail, GuardDuty, Config, Security Hub, S3 Block Public Access, encryption and backups, using OpenTofu or Terraform. Every change goes by pull request with the plan attached, and the phase ends with 0 unintended public resources."},
-    {"q": "Do you support the observation period of a SOC 2 Type II engagement?", "a": "Yes. Observation-period support is included as a phase, with weekly evidence from GitHub Actions and OIDC; its acceptance criterion is no technical control failing more than 2 weeks without an approved change."}
+    {
+      "q": "How much does it cost a small CPA firm to subcontract the AWS side of a SOC 2 readiness engagement?",
+      "a": "It is billed hourly at a rate agreed with your firm per engagement, within US$25-40 an hour, with a not-to-exceed estimate per phase and a warning before passing 80% of it. It is invoiced to your firm, never to your client."
+    },
+    {
+      "q": "Can a white-label SOC 2 readiness subcontractor issue the SOC 2 report for my client?",
+      "a": "No. Only a CPA firm performs the audit and issues the SOC 2 report or any opinion; this is technical readiness work only, with no legal advice or promises about the audit result."
+    },
+    {
+      "q": "What access does a SOC 2 subcontractor need to my client's AWS account?",
+      "a": "A read-only role (AWS-managed SecurityAudit and ViewOnlyAccess) with ExternalId and MFA, created by the client. Changes happen only by reviewed pull request with written approval, never with root credentials or long-lived keys."
+    },
+    {
+      "q": "What does an AWS SOC 2 gap assessment deliver to the CPA firm?",
+      "a": "A dated evidence folder with a SHA-256 manifest, a template per Trust Services Criterion (CC6, CC7, CC8, A1, C1) with status and effort, and a prioritized list."
+    },
+    {
+      "q": "Which AWS controls are hardened as code during SOC 2 remediation?",
+      "a": "CloudTrail, GuardDuty, Config, Security Hub, S3 Block Public Access, encryption and backups, using OpenTofu or Terraform. Every change goes by pull request with the plan attached, and the phase ends with 0 unintended public resources."
+    },
+    {
+      "q": "Do you support the observation period of a SOC 2 Type II engagement?",
+      "a": "Yes. Observation-period support is included as a phase, with weekly evidence from GitHub Actions and OIDC; its acceptance criterion is no technical control failing more than 2 weeks without an approved change."
+    },
+    {
+      "q": "What is the difference between SOC 2 Type I and Type II when my client runs on AWS?",
+      "a": "Type I looks at whether controls are designed properly at one point in time; Type II looks at whether they operated over an observation period. The estimator lets your firm pick either, and for Type II it adds 3 to 12 months of observation support."
+    },
+    {
+      "q": "Will my client know that a subcontractor is doing the AWS work for my firm?",
+      "a": "Only if you want them to. Every report and document carries your firm's brand, and my name appears only where you choose, for example as prepared by. I talk to your client only through your firm or with its knowledge."
+    },
+    {
+      "q": "Can a white-label subcontractor sell to my firm's client directly after the engagement?",
+      "a": "No. The subcontractor agreement says the client belongs to your firm: I don't sell to them directly and I don't solicit them during the agreement or for 12 months after it ends."
+    },
+    {
+      "q": "Who invoices the end client and when does the subcontractor get paid?",
+      "a": "Your firm invoices its own client however it wants. I invoice your firm every two weeks or monthly, with payment due within 30 days."
+    },
+    {
+      "q": "What happens if a SOC 2 remediation phase takes longer than the estimate?",
+      "a": "Each phase has a not-to-exceed estimate, and I warn your firm before passing 80% of it. Your firm then decides whether to extend the phase, narrow the scope or stop there."
+    },
+    {
+      "q": "Does it matter if my client's AWS account isn't managed with infrastructure as code yet?",
+      "a": "Yes, it changes the hours. The estimator asks this because remediation takes longer when nothing is in code yet; in both cases changes end up in an OpenTofu or Terraform module with a reviewed plan."
+    },
+    {
+      "q": "Does the SOC 2 gap assessment cover laptops, HR processes and vendors, or only AWS?",
+      "a": "The technical work covers AWS. Controls outside AWS, such as devices, HR and vendors, appear in the gap template only as document or process evidence for the client to provide; they are out of scope otherwise."
+    },
+    {
+      "q": "Which Trust Services Criteria does the gap assessment template list?",
+      "a": "CC1 to CC9 plus A1 (availability) and C1 (confidentiality). Each row has the technical evidence behind it when it comes from AWS, a status, an effort size, an owner and a note."
+    },
+    {
+      "q": "How can SOC 2 evidence be collected every week without long-lived AWS access keys?",
+      "a": "With a weekly GitHub Actions workflow that signs in to AWS through OIDC, so it gets short-lived credentials on each run. It lives in the client's private repository."
+    },
+    {
+      "q": "Where are the SOC 2 evidence files stored, and does customer data leave the AWS account?",
+      "a": "Evidence lives where your firm says: its portal or the client's private repository. No customer data is copied out of the client's account."
+    },
+    {
+      "q": "What is a SHA-256 manifest in a SOC 2 evidence folder and why is it useful?",
+      "a": "It is a list of every evidence file with its SHA-256 hash. Anyone can recompute the hashes later and see whether a file was changed after the date it was collected."
+    },
+    {
+      "q": "How can my firm check that the subcontractor only made read-only calls during kickoff?",
+      "a": "Kickoff only passes when the collector runs with the client's role and its report says N calls, all read-only. The client can also review those calls in its own CloudTrail logs."
+    },
+    {
+      "q": "Why does a cross-account audit role in AWS need an ExternalId?",
+      "a": "The ExternalId is a value the role's trust policy checks before allowing access. It protects against the confused deputy problem, where a third party could trick a vendor into using its access on the wrong account."
+    },
+    {
+      "q": "Who creates the read-only AWS role for the SOC 2 engagement, and how?",
+      "a": "The client creates it, by deploying a CloudFormation template published in the public P13 repository. Nobody needs to send me credentials."
+    },
+    {
+      "q": "What happens to the AWS access when the SOC 2 readiness engagement ends?",
+      "a": "The client deletes the auditor role stack, which removes my access, and I confirm in writing that my encrypted local working copies were deleted, within 30 days of the end of the statement of work."
+    },
+    {
+      "q": "How are risky changes like deleting access keys or retiring a database handled?",
+      "a": "They are listed one by one and applied only after written approval. Every other change also goes by pull request with the plan attached and needs written approval from the client and your firm."
+    },
+    {
+      "q": "What did the P13 case study measure, and is it a real client?",
+      "a": "P13 is a simulated AWS account, not a client. On it, the collector checked 25 controls, detected 18 of 18 seeded failures, moved passing controls from 4% to 96% and unintended public resources from 3 to 0."
+    },
+    {
+      "q": "Can my firm look at the infrastructure as code and evidence scripts before hiring?",
+      "a": "Yes. The reusable base of IaC and scripts is the public P13 repository. For each engagement, the client's copy goes into a private repository created for that engagement."
+    },
+    {
+      "q": "How long does SOC 2 readiness on AWS usually take with a subcontractor?",
+      "a": "It depends on accounts, regions and failing controls. As an example from the estimator, 2 accounts, 2 regions and 18 failing controls with IaC came to 74 hours, about 4 weeks of project, plus 6 months of Type II observation."
+    },
+    {
+      "q": "My client has several AWS accounts and regions; how does that change the hours?",
+      "a": "The gap assessment and evidence setup grow with each extra account and region, and remediation grows with the number of failing controls and accounts. The estimator on the page shows the hours per phase for your case."
+    },
+    {
+      "q": "Does the SOC 2 estimator on the page send or store my client's information?",
+      "a": "No. It calculates in your browser, and the button only opens an email with the scope so you decide what to send."
+    },
+    {
+      "q": "Which security policies are drafted for the client during SOC 2 readiness?",
+      "a": "Five templates: access, logging, change management, backups, and encryption and network. They are adapted with the client, linked to their controls and approved by the client's leadership."
+    },
+    {
+      "q": "What are the acceptance criteria for the automated evidence phase?",
+      "a": "Three consecutive weekly runs without errors, with your firm receiving or downloading the evidence folder."
+    },
+    {
+      "q": "Can you enable MFA on the root user of my client's AWS account?",
+      "a": "No, I never use root credentials. If root MFA is missing, it stays on the list of remaining failures with an owner and a date, and the client fixes it."
+    },
+    {
+      "q": "How is physical access (CC6.4) handled when everything runs on AWS?",
+      "a": "It is usually inherited from AWS. The gap template points to AWS's own SOC 2 report, which the client can download from AWS Artifact."
+    },
+    {
+      "q": "Does the subcontractor carry professional liability insurance?",
+      "a": "The agreement requires me to tell your firm in writing whether I carry professional liability insurance and with what limit. Your firm then decides whether that is enough, so ask before signing."
+    },
+    {
+      "q": "How is liability limited in the subcontractor agreement?",
+      "a": "The template limits it to the fees paid under the affected statement of work in the previous 3 months, with no indirect damages. It is a template, not legal advice; have your lawyer review it."
+    },
+    {
+      "q": "Can my firm use its own subcontractor agreement instead of yours?",
+      "a": "Yes. Many firms have their own; the template in the documents is for firms that don't, in English and Spanish, and should be reviewed by a lawyer."
+    },
+    {
+      "q": "How does my firm end the subcontracting arrangement if it stops making sense?",
+      "a": "Either party can end it with 15 days' notice. Open work is handed over with all the IaC, scripts and evidence."
+    },
+    {
+      "q": "Do you work with vCISO consultancies as well as CPA firms?",
+      "a": "Yes. The service is for small CPA firms and vCISO consultancies that run the SOC 2 engagement and need the AWS technical work done under their brand."
+    },
+    {
+      "q": "I'm a startup that needs SOC 2; can I hire you directly?",
+      "a": "No. I only work as a subcontractor to CPA firms and vCISO consultancies, never selling directly to startups. Ask your readiness consultant or firm whether they subcontract the AWS side."
+    },
+    {
+      "q": "Does this SOC 2 readiness service cover Azure or Google Cloud?",
+      "a": "No. The service, its controls and its evidence scripts are scoped to AWS accounts."
+    },
+    {
+      "q": "What do the AWS SecurityAudit and ViewOnlyAccess policies allow?",
+      "a": "Both are AWS-managed read-only policies. SecurityAudit reads security configuration, and ViewOnlyAccess lists resources and their basic settings; neither allows changing anything."
+    },
+    {
+      "q": "Could SOC 2 hardening break my client's production environment?",
+      "a": "Any change can have side effects, so nothing is applied blind: each change is a pull request with the plan attached, reviewed and approved in writing, and destructive steps are approved one by one."
+    },
+    {
+      "q": "What does zero unintended public resources mean after remediation?",
+      "a": "A new collection after the IaC phase finds no S3 bucket, database or security group exposed to the internet that nobody intended to expose. It is an acceptance criterion of that phase."
+    },
+    {
+      "q": "How is configuration drift handled during a SOC 2 Type II observation period?",
+      "a": "With a weekly evidence review, a quarterly access review and fixes for whatever drifted. A technical control can't stay failing more than 2 weeks without an approved change explaining it."
+    },
+    {
+      "q": "What is a quarterly access review and who schedules it?",
+      "a": "It is a periodic check of who has access to what, backed by an access review export. It is scheduled during the policies phase and supports criterion CC6.2 on provisioning and deprovisioning users."
+    },
+    {
+      "q": "Why do CloudTrail and AWS Config matter for SOC 2 on AWS?",
+      "a": "CloudTrail records API activity and AWS Config records configuration changes. In the gap template they back monitoring (CC7.2) and change management (CC8.1)."
+    },
+    {
+      "q": "Is GuardDuty enough to cover malicious software controls in SOC 2?",
+      "a": "Not on its own. GuardDuty supports CC6.8 in the cloud account, but protection of employee devices is separate evidence the client provides."
+    },
+    {
+      "q": "Which encryption settings are checked during the AWS gap assessment?",
+      "a": "S3 default encryption, EBS default encryption, RDS encryption, KMS key rotation and S3 TLS-only access, among others, mapped to CC6.1, CC6.7 and C1."
+    },
+    {
+      "q": "What backup and availability checks support the A1 criteria on AWS?",
+      "a": "A backup plan, RDS backups kept 7 days and S3 versioning, plus a record of a restore test that the client documents."
+    },
+    {
+      "q": "How does my firm start with one client without a big commitment?",
+      "a": "With one read-only gap assessment for one of your clients, at the hourly rate we agree. You can book a 15-minute call or write to jeremy@jeiperdservices.com."
+    },
+    {
+      "q": "What does my firm receive at the close of the engagement?",
+      "a": "All the IaC, scripts and evidence, handed to your firm and the client, so nothing depends on me continuing."
+    },
+    {
+      "q": "In which languages can you work with my firm and its client?",
+      "a": "English and Spanish. The page, the subcontractor agreement and the policy templates are available in both."
+    }
   ],
   "/es/": [
-    {"q": "¿Cuánto le cuesta a una firma CPA pequeña subcontratar la parte de AWS de un encargo de preparación SOC 2?", "a": "Se cobra por hora, a una tarifa acordada con su firma en cada encargo dentro de US$25-40 la hora, con una estimación máxima por fase y aviso antes de pasar el 80 %. Se factura a su firma, nunca a su cliente."},
-    {"q": "¿Un subcontratista de preparación SOC 2 en marca blanca puede emitir el informe SOC 2 de mi cliente?", "a": "No. Solo una firma CPA realiza la auditoría y emite el informe SOC 2 o cualquier opinión; esto es solo preparación técnica, sin asesoría legal ni promesas sobre el resultado de la auditoría."},
-    {"q": "¿Qué acceso necesita un subcontratista SOC 2 a la cuenta de AWS de mi cliente?", "a": "Un rol de solo lectura (SecurityAudit y ViewOnlyAccess administradas por AWS) con ExternalId y MFA, creado por el cliente. Los cambios solo van por pull request revisado y con aprobación escrita, nunca con credenciales root ni claves de larga duración."},
-    {"q": "¿Qué entrega a la firma CPA un diagnóstico de brechas SOC 2 en AWS?", "a": "Una carpeta de evidencias fechada con manifiesto SHA-256, una plantilla por Trust Services Criteria (CC6, CC7, CC8, A1, C1) con estado y esfuerzo, y una lista priorizada."},
-    {"q": "¿Qué controles de AWS se endurecen como código en la remediación para SOC 2?", "a": "CloudTrail, GuardDuty, Config, Security Hub, bloqueo de acceso público de S3, cifrado y copias, con OpenTofu o Terraform. Cada cambio va por pull request con el plan adjunto, y la fase termina con 0 recursos públicos no intencionados."},
-    {"q": "¿Acompañan el periodo de observación de un encargo SOC 2 Type II?", "a": "Sí. El acompañamiento del periodo de observación es una fase propia, con evidencias semanales con GitHub Actions y OIDC; su criterio de aceptación es que ningún control técnico falle más de 2 semanas sin un cambio aprobado."}
+    {
+      "q": "¿Cuánto le cuesta a una firma CPA pequeña subcontratar la parte de AWS de un encargo de preparación SOC 2?",
+      "a": "Se cobra por hora, a una tarifa acordada con su firma en cada encargo dentro de US$25-40 la hora, con una estimación máxima por fase y aviso antes de pasar el 80 %. Se factura a su firma, nunca a su cliente."
+    },
+    {
+      "q": "¿Un subcontratista de preparación SOC 2 en marca blanca puede emitir el informe SOC 2 de mi cliente?",
+      "a": "No. Solo una firma CPA realiza la auditoría y emite el informe SOC 2 o cualquier opinión; esto es solo preparación técnica, sin asesoría legal ni promesas sobre el resultado de la auditoría."
+    },
+    {
+      "q": "¿Qué acceso necesita un subcontratista SOC 2 a la cuenta de AWS de mi cliente?",
+      "a": "Un rol de solo lectura (SecurityAudit y ViewOnlyAccess administradas por AWS) con ExternalId y MFA, creado por el cliente. Los cambios solo van por pull request revisado y con aprobación escrita, nunca con credenciales root ni claves de larga duración."
+    },
+    {
+      "q": "¿Qué entrega a la firma CPA un diagnóstico de brechas SOC 2 en AWS?",
+      "a": "Una carpeta de evidencias fechada con manifiesto SHA-256, una plantilla por Trust Services Criteria (CC6, CC7, CC8, A1, C1) con estado y esfuerzo, y una lista priorizada."
+    },
+    {
+      "q": "¿Qué controles de AWS se endurecen como código en la remediación para SOC 2?",
+      "a": "CloudTrail, GuardDuty, Config, Security Hub, bloqueo de acceso público de S3, cifrado y copias, con OpenTofu o Terraform. Cada cambio va por pull request con el plan adjunto, y la fase termina con 0 recursos públicos no intencionados."
+    },
+    {
+      "q": "¿Acompañan el periodo de observación de un encargo SOC 2 Type II?",
+      "a": "Sí. El acompañamiento del periodo de observación es una fase propia, con evidencias semanales con GitHub Actions y OIDC; su criterio de aceptación es que ningún control técnico falle más de 2 semanas sin un cambio aprobado."
+    },
+    {
+      "q": "¿Qué diferencia hay entre SOC 2 Type I y Type II cuando mi cliente está en AWS?",
+      "a": "Type I revisa si los controles están bien diseñados en un momento dado; Type II revisa si funcionaron durante un periodo de observación. El estimador permite elegir cualquiera y, para Type II, suma de 3 a 12 meses de acompañamiento."
+    },
+    {
+      "q": "¿Mi cliente sabrá que un subcontratista hace el trabajo de AWS para mi firma?",
+      "a": "Solo si usted quiere. Cada informe y documento lleva la marca de su firma, y mi nombre aparece solo donde usted decida, por ejemplo como preparado por. Hablo con su cliente solo a través de su firma o con su conocimiento."
+    },
+    {
+      "q": "¿Un subcontratista en marca blanca puede venderle directamente a mi cliente después del encargo?",
+      "a": "No. El acuerdo de subcontratación dice que el cliente es de su firma: no le vendo directamente ni le ofrezco servicios durante el acuerdo ni en los 12 meses siguientes."
+    },
+    {
+      "q": "¿Quién le factura al cliente final y cuándo cobra el subcontratista?",
+      "a": "Su firma le factura a su cliente como quiera. Yo le facturo a su firma cada dos semanas o cada mes, con pago a 30 días."
+    },
+    {
+      "q": "¿Qué pasa si una fase de remediación SOC 2 tarda más de lo estimado?",
+      "a": "Cada fase tiene una estimación máxima y aviso a su firma antes de pasar el 80 %. Su firma decide entonces si amplía la fase, reduce el alcance o se detiene ahí."
+    },
+    {
+      "q": "¿Importa que la cuenta de AWS de mi cliente aún no use infraestructura como código?",
+      "a": "Sí, cambia las horas. El estimador lo pregunta porque la remediación tarda más si nada está en código; en ambos casos los cambios terminan en un módulo de OpenTofu o Terraform con un plan revisado."
+    },
+    {
+      "q": "¿El diagnóstico de brechas SOC 2 cubre equipos, recursos humanos y proveedores, o solo AWS?",
+      "a": "El trabajo técnico cubre AWS. Los controles fuera de AWS, como equipos, RR. HH. y proveedores, aparecen en la plantilla solo como evidencia documental o de proceso que aporta el cliente; por lo demás quedan fuera del alcance."
+    },
+    {
+      "q": "¿Qué Trust Services Criteria incluye la plantilla de diagnóstico de brechas?",
+      "a": "De CC1 a CC9, más A1 (disponibilidad) y C1 (confidencialidad). Cada fila tiene la evidencia técnica que la respalda cuando sale de AWS, un estado, un tamaño de esfuerzo, un responsable y una nota."
+    },
+    {
+      "q": "¿Cómo se recogen evidencias SOC 2 cada semana sin claves de acceso de AWS de larga duración?",
+      "a": "Con un flujo semanal de GitHub Actions que entra en AWS mediante OIDC, así obtiene credenciales temporales en cada ejecución. Vive en el repositorio privado del cliente."
+    },
+    {
+      "q": "¿Dónde se guardan las evidencias SOC 2 y salen datos de clientes de la cuenta de AWS?",
+      "a": "Las evidencias se guardan donde diga su firma: su portal o el repositorio privado del cliente. No se copian datos de clientes fuera de la cuenta."
+    },
+    {
+      "q": "¿Qué es un manifiesto SHA-256 en una carpeta de evidencias SOC 2 y para qué sirve?",
+      "a": "Es una lista de cada archivo de evidencia con su hash SHA-256. Cualquiera puede recalcular los hashes después y ver si un archivo cambió tras la fecha en que se recogió."
+    },
+    {
+      "q": "¿Cómo comprueba mi firma que el subcontratista solo hizo llamadas de lectura en el arranque?",
+      "a": "El arranque solo se da por bueno cuando el recolector corre con el rol del cliente y su informe dice N llamadas, todas de lectura. El cliente también puede revisar esas llamadas en su propio CloudTrail."
+    },
+    {
+      "q": "¿Por qué un rol de auditoría entre cuentas de AWS necesita un ExternalId?",
+      "a": "El ExternalId es un valor que la política de confianza del rol comprueba antes de dar acceso. Protege contra el problema del adjunto confundido, en el que un tercero podría hacer que un proveedor use su acceso en la cuenta equivocada."
+    },
+    {
+      "q": "¿Quién crea el rol de solo lectura de AWS para el encargo SOC 2 y cómo?",
+      "a": "Lo crea el cliente, desplegando una plantilla de CloudFormation publicada en el repositorio público P13. Nadie tiene que enviarme credenciales."
+    },
+    {
+      "q": "¿Qué pasa con el acceso a AWS cuando termina el encargo de preparación SOC 2?",
+      "a": "El cliente elimina la pila del rol de auditor, con lo que se retira mi acceso, y confirmo por escrito que borré mis copias locales cifradas, dentro de los 30 días siguientes al fin de la orden de trabajo."
+    },
+    {
+      "q": "¿Cómo se manejan cambios arriesgados como borrar claves de acceso o retirar una base de datos?",
+      "a": "Se listan uno a uno y solo se aplican con aprobación escrita. Todos los demás cambios también van por pull request con el plan adjunto y necesitan aprobación escrita del cliente y de su firma."
+    },
+    {
+      "q": "¿Qué midió el caso de estudio P13 y es un cliente real?",
+      "a": "P13 es una cuenta de AWS simulada, no un cliente. En ella el recolector revisó 25 controles, detectó 18 de 18 fallos sembrados, subió los controles que pasan del 4 % al 96 % y bajó los recursos públicos no intencionados de 3 a 0."
+    },
+    {
+      "q": "¿Puede mi firma ver la infraestructura como código y los scripts de evidencias antes de contratar?",
+      "a": "Sí. La base reutilizable de IaC y scripts es el repositorio público P13. En cada encargo, la copia del cliente va en un repositorio privado creado para ese encargo."
+    },
+    {
+      "q": "¿Cuánto suele tardar la preparación SOC 2 en AWS con un subcontratista?",
+      "a": "Depende de cuentas, regiones y controles fallando. Como ejemplo del estimador, 2 cuentas, 2 regiones y 18 controles fallando con IaC dieron 74 horas, unas 4 semanas de proyecto, más 6 meses de observación Type II."
+    },
+    {
+      "q": "Mi cliente tiene varias cuentas y regiones de AWS; ¿cómo cambia eso las horas?",
+      "a": "El diagnóstico y la puesta en marcha de evidencias crecen con cada cuenta y región extra, y la remediación crece con los controles fallando y las cuentas. El estimador de la página muestra las horas por fase para su caso."
+    },
+    {
+      "q": "¿El estimador SOC 2 de la página envía o guarda los datos de mi cliente?",
+      "a": "No. Calcula en su navegador y el botón solo abre un correo con el alcance, para que usted decida qué enviar."
+    },
+    {
+      "q": "¿Qué políticas de seguridad se redactan para el cliente en la preparación SOC 2?",
+      "a": "Cinco plantillas: acceso, registro, gestión de cambios, copias de seguridad, y cifrado y red. Se adaptan con el cliente, se enlazan a sus controles y las aprueba la dirección del cliente."
+    },
+    {
+      "q": "¿Cuáles son los criterios de aceptación de la fase de evidencias automáticas?",
+      "a": "Tres ejecuciones semanales seguidas sin errores, y que su firma reciba o descargue la carpeta de evidencias."
+    },
+    {
+      "q": "¿Puede activar la MFA del usuario root de la cuenta de AWS de mi cliente?",
+      "a": "No, nunca uso credenciales root. Si falta la MFA del root, queda en la lista de fallos pendientes con responsable y fecha, y la corrige el cliente."
+    },
+    {
+      "q": "¿Cómo se trata el acceso físico (CC6.4) cuando todo corre en AWS?",
+      "a": "Normalmente se hereda de AWS. La plantilla de diagnóstico remite al informe SOC 2 de la propia AWS, que el cliente puede descargar desde AWS Artifact."
+    },
+    {
+      "q": "¿El subcontratista tiene seguro de responsabilidad profesional?",
+      "a": "El acuerdo me obliga a informar por escrito a su firma si tengo seguro de responsabilidad profesional y con qué límite. Su firma decide si basta, así que pregúntelo antes de firmar."
+    },
+    {
+      "q": "¿Cómo se limita la responsabilidad en el acuerdo de subcontratación?",
+      "a": "La plantilla la limita a lo pagado por la orden de trabajo afectada en los 3 meses anteriores, sin daños indirectos. Es una plantilla, no asesoría legal; que la revise su abogado."
+    },
+    {
+      "q": "¿Puede mi firma usar su propio contrato de subcontratación en vez del suyo?",
+      "a": "Sí. Muchas firmas tienen el suyo; la plantilla de los documentos es para las que no, en inglés y español, y conviene que la revise un abogado."
+    },
+    {
+      "q": "¿Cómo termina mi firma la subcontratación si deja de tener sentido?",
+      "a": "Cualquiera de las partes puede terminarla con 15 días de aviso. El trabajo abierto se entrega con toda la IaC, los scripts y las evidencias."
+    },
+    {
+      "q": "¿Trabaja también con consultoras vCISO además de firmas CPA?",
+      "a": "Sí. El servicio es para firmas CPA pequeñas y consultoras vCISO que llevan el encargo SOC 2 y necesitan el trabajo técnico de AWS hecho con su marca."
+    },
+    {
+      "q": "Soy una startup que necesita SOC 2; ¿puedo contratarle directamente?",
+      "a": "No. Solo trabajo como subcontratista de firmas CPA y consultoras vCISO, nunca en venta directa a startups. Pregunte a su consultora o firma si subcontrata la parte de AWS."
+    },
+    {
+      "q": "¿Este servicio de preparación SOC 2 cubre Azure o Google Cloud?",
+      "a": "No. El servicio, sus controles y sus scripts de evidencias están pensados para cuentas de AWS."
+    },
+    {
+      "q": "¿Qué permiten las políticas SecurityAudit y ViewOnlyAccess de AWS?",
+      "a": "Ambas son políticas de solo lectura administradas por AWS. SecurityAudit lee la configuración de seguridad y ViewOnlyAccess lista recursos y su configuración básica; ninguna permite cambiar nada."
+    },
+    {
+      "q": "¿El endurecimiento para SOC 2 puede romper el entorno de producción de mi cliente?",
+      "a": "Cualquier cambio puede tener efectos, por eso nada se aplica a ciegas: cada cambio es un pull request con el plan adjunto, revisado y aprobado por escrito, y los pasos destructivos se aprueban uno a uno."
+    },
+    {
+      "q": "¿Qué significa cero recursos públicos no intencionados tras la remediación?",
+      "a": "Que una nueva recolección después de la fase de IaC no encuentra ningún bucket S3, base de datos o grupo de seguridad expuesto a internet sin que nadie lo quisiera. Es un criterio de aceptación de esa fase."
+    },
+    {
+      "q": "¿Cómo se manejan los desvíos de configuración durante el periodo de observación de SOC 2 Type II?",
+      "a": "Con revisión semanal de evidencias, revisión trimestral de accesos y corrección de lo que se haya desviado. Ningún control técnico puede seguir fallando más de 2 semanas sin un cambio aprobado que lo explique."
+    },
+    {
+      "q": "¿Qué es una revisión trimestral de accesos y quién la programa?",
+      "a": "Es una comprobación periódica de quién tiene acceso a qué, respaldada por una exportación de revisión de accesos. Se programa en la fase de políticas y sostiene el criterio CC6.2 sobre altas y bajas de usuarios."
+    },
+    {
+      "q": "¿Por qué importan CloudTrail y AWS Config para SOC 2 en AWS?",
+      "a": "CloudTrail registra la actividad de la API y AWS Config registra los cambios de configuración. En la plantilla de diagnóstico respaldan el monitoreo (CC7.2) y la gestión de cambios (CC8.1)."
+    },
+    {
+      "q": "¿GuardDuty basta para cubrir los controles de software malicioso de SOC 2?",
+      "a": "Por sí solo, no. GuardDuty respalda CC6.8 en la cuenta de la nube, pero la protección de los equipos de los empleados es una evidencia aparte que aporta el cliente."
+    },
+    {
+      "q": "¿Qué ajustes de cifrado se revisan en el diagnóstico de brechas de AWS?",
+      "a": "Cifrado por defecto de S3 y de EBS, cifrado de RDS, rotación de claves KMS y acceso solo por TLS a S3, entre otros, enlazados a CC6.1, CC6.7 y C1."
+    },
+    {
+      "q": "¿Qué revisiones de copias y disponibilidad respaldan los criterios A1 en AWS?",
+      "a": "Un plan de copias, copias de RDS guardadas 7 días y versionado de S3, más el acta de una prueba de restauración que documenta el cliente."
+    },
+    {
+      "q": "¿Cómo empieza mi firma con un solo cliente sin un gran compromiso?",
+      "a": "Con un diagnóstico de brechas de solo lectura para uno de sus clientes, a la tarifa por hora que acordemos. Puede reservar una llamada de 15 minutos o escribir a jeremy@jeiperdservices.com."
+    },
+    {
+      "q": "¿Qué recibe mi firma al cierre del encargo?",
+      "a": "Toda la IaC, los scripts y las evidencias, entregados a su firma y al cliente, para que nada dependa de que yo siga."
+    },
+    {
+      "q": "¿En qué idiomas puede trabajar con mi firma y su cliente?",
+      "a": "Inglés y español. La página, el acuerdo de subcontratación y las plantillas de políticas están en ambos idiomas."
+    }
   ]
 }
